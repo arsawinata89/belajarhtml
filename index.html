@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>30 Hari Belajar HTML — Dari Dasar hingga Mahir</title>
+  <meta name="description" content="Program 30 Hari Belajar HTML lengkap untuk umum, dari struktur dasar hingga HTML5 mahir. Pembuat Aplikasi: Arsa Winata, Guru SDN Pagon.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Topbar Minimal & Bersih -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <button id="btn-toggle-sidebar" class="menu-slide-btn" aria-label="Buka menu pelatihan 30 hari" aria-expanded="false" aria-controls="sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span>Menu Pelatihan</span>
+        </button>
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">HTML5</div>
+          <div class="brand-text">
+            <h1>30 Hari Belajar HTML</h1>
+            <span class="brand-subtitle">Panduan Lengkap untuk Umum • Dasar hingga Mahir</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar-nav" aria-label="Menu utama">
+        <button id="nav-learn" class="nav-pill active" data-view="learn">Belajar</button>
+        <button id="nav-playground" class="nav-pill" data-view="playground">Latihan Bebas</button>
+        <button id="nav-roadmap" class="nav-pill" data-view="roadmap">Sertifikat</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btn-creator" class="creator-link" title="Informasi Pembuat Aplikasi">
+          <span class="creator-dot" aria-hidden="true"></span>
+          <span>Tentang Pembuat</span>
+        </button>
+        <button id="btn-theme" class="icon-btn" aria-label="Ganti mode terang atau gelap" title="Ganti tema">
+          <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Slide-Show Menu Pelatihan 30 Hari -->
+      <aside id="sidebar" class="sidebar" aria-label="Menu pelatihan 30 hari">
+        <div class="sidebar-top-bar">
+          <span class="sidebar-title">Menu Pelatihan 30 Hari</span>
+          <button id="btn-close-sidebar" class="icon-btn icon-btn-sm" aria-label="Tutup menu pelatihan">&times;</button>
+        </div>
+
+        <div class="sidebar-header">
+          <div class="progress-top">
+            <span>Progres Belajar</span>
+            <strong id="sidebar-progress-pct">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="sidebar-progress-bar">
+            <div class="progress-fill" id="sidebar-progress-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-sub" id="sidebar-progress-count">0 dari 30 hari selesai</div>
+        </div>
+
+        <!-- Kontrol Slide Show Pekan -->
+        <div class="week-carousel-controls">
+          <button id="btn-week-prev" class="slide-arrow-btn" aria-label="Pekan sebelumnya">&lsaquo;</button>
+          <div class="week-carousel-center">
+            <div id="week-slide-title" class="week-slide-title">Pekan 1</div>
+            <div id="week-dots" class="week-dots" role="tablist" aria-label="Pilih pekan"></div>
+          </div>
+          <button id="btn-week-next" class="slide-arrow-btn" aria-label="Pekan berikutnya">&rsaquo;</button>
+        </div>
+
+        <div class="week-slides-viewport">
+          <div id="curriculum-list" class="week-slides-track">
+            <!-- Diisi 4 slide pekan oleh app.js -->
+          </div>
+        </div>
+
+        <footer class="sidebar-footer">
+          <div class="creator-credit">
+            <span>Pembuat Aplikasi:</span>
+            <strong>Arsa Winata</strong>
+            <small>Guru SDN Pagon</small>
+          </div>
+        </footer>
+      </aside>
+
+      <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+      <!-- Area Utama -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- View 1: Ruang Belajar -->
+        <section id="view-learn" class="view-section active" aria-label="Ruang belajar HTML">
+          <!-- Slide Show Strip Hari 1-30 untuk navigasi cepat tanpa mempersempit layar -->
+          <div class="day-slider-bar" aria-label="Navigasi geser hari belajar">
+            <button id="btn-slide-left" class="slider-nav-btn" aria-label="Geser daftar hari ke kiri">&lsaquo;</button>
+            <div id="day-slider-strip" class="day-slider-strip">
+              <!-- Diisi tombol H1 - H30 oleh app.js -->
+            </div>
+            <button id="btn-slide-right" class="slider-nav-btn" aria-label="Geser daftar hari ke kanan">&rsaquo;</button>
+          </div>
+
+          <div class="learn-grid">
+            <!-- Panel Kiri: Materi, Penugasan, Kuis -->
+            <article class="lesson-pane">
+              <div class="lesson-header">
+                <div class="lesson-meta-row">
+                  <span id="lesson-stage-badge" class="stage-pill">Hari 1 • Pekan 1</span>
+                  <span id="lesson-status-badge" class="status-pill">Belum Selesai</span>
+                </div>
+                <h2 id="lesson-title">Memuat materi...</h2>
+                <p id="lesson-subtitle" class="lesson-subtitle"></p>
+              </div>
+
+              <div class="lesson-tabs" role="tablist" aria-label="Menu pelajaran">
+                <button class="lesson-tab active" role="tab" aria-selected="true" data-tab="materi">Materi</button>
+                <button class="lesson-tab" role="tab" aria-selected="false" data-tab="tugas">Penugasan</button>
+                <button class="lesson-tab" role="tab" aria-selected="false" data-tab="kuis">Kuis</button>
+              </div>
+
+              <div id="tab-materi" class="tab-panel active" role="tabpanel">
+                <div id="lesson-theory" class="theory-content"></div>
+                <div id="lesson-anatomy" class="anatomy-box"></div>
+                <div id="lesson-tip-box" class="lesson-tip"></div>
+              </div>
+
+              <div id="tab-tugas" class="tab-panel" role="tabpanel">
+                <div class="task-card">
+                  <span class="task-label">Penugasan Praktik</span>
+                  <h3 id="challenge-title">Judul Penugasan</h3>
+                  <p id="challenge-desc" class="task-desc"></p>
+                  <div class="task-checklist-title">Kriteria Penilaian:</div>
+                  <ul id="challenge-checklist" class="task-checklist"></ul>
+
+                  <div class="task-actions">
+                    <button id="btn-verify-challenge" class="btn btn-primary">Periksa Tugas</button>
+                    <button id="btn-toggle-hint" class="btn btn-secondary">Petunjuk</button>
+                    <button id="btn-apply-solution" class="btn btn-ghost">Contoh Solusi</button>
+                  </div>
+
+                  <div id="challenge-hint-box" class="hint-box hidden"></div>
+                  <div id="challenge-feedback" class="feedback-box hidden" role="status" aria-live="polite"></div>
+                </div>
+              </div>
+
+              <div id="tab-kuis" class="tab-panel" role="tabpanel">
+                <div id="quiz-container" class="quiz-container"></div>
+              </div>
+
+              <div class="lesson-footer-nav">
+                <button id="btn-prev-lesson" class="btn btn-secondary">&larr; Sebelumnya</button>
+                <button id="btn-mark-complete" class="btn btn-ghost">Tandai Selesai</button>
+                <button id="btn-next-lesson" class="btn btn-primary">Hari Berikutnya &rarr;</button>
+              </div>
+            </article>
+
+            <!-- Panel Kanan: Editor & Pratinjau Sederhana -->
+            <section class="editor-pane" aria-label="Editor HTML dan pratinjau">
+              <div class="editor-toolbar">
+                <span class="editor-filename">index.html</span>
+                <div class="editor-actions">
+                  <button id="btn-reset-code" class="btn btn-sm btn-ghost-dark">Reset</button>
+                  <button id="btn-run-code" class="btn btn-sm btn-run">Jalankan</button>
+                </div>
+              </div>
+
+              <div class="code-editor-wrap">
+                <textarea id="code-editor" class="code-textarea" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Editor kode HTML"></textarea>
+              </div>
+
+              <div class="output-split">
+                <div class="output-header">
+                  <div class="output-tabs">
+                    <button class="output-tab active" data-out="preview">Pratinjau Hasil</button>
+                    <button class="output-tab" data-out="tree">Struktur Tag</button>
+                  </div>
+                </div>
+                <div id="panel-preview" class="output-panel active">
+                  <iframe id="preview-frame" class="preview-frame" title="Pratinjau hasil HTML" sandbox="allow-same-origin"></iframe>
+                </div>
+                <div id="panel-tree" class="output-panel">
+                  <div id="dom-tree-output" class="dom-tree-output" aria-live="polite"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- View 2: Latihan Bebas -->
+        <section id="view-playground" class="view-section" aria-label="Latihan HTML bebas">
+          <div class="playground-header">
+            <div>
+              <h2>Latihan Bebas HTML</h2>
+              <p>Tulis dan uji kode HTML Anda secara langsung tanpa batasan.</p>
+            </div>
+            <div class="playground-presets">
+              <label for="preset-select">Template:</label>
+              <select id="preset-select">
+                <option value="portofolio">Profil Portofolio</option>
+                <option value="laporan">Tabel Laporan Penjualan</option>
+                <option value="registrasi">Formulir Pendaftaran Acara</option>
+                <option value="artikel">Artikel Blog Semantik</option>
+              </select>
+              <button id="btn-pg-run" class="btn btn-primary">Perbarui</button>
+            </div>
+          </div>
+
+          <div class="playground-grid">
+            <div class="pg-box">
+              <div class="pg-box-head">index.html</div>
+              <textarea id="pg-html" class="pg-textarea" spellcheck="false" aria-label="Editor latihan bebas HTML"></textarea>
+            </div>
+            <div class="pg-box pg-box-light">
+              <div class="pg-box-head pg-box-head-light">Hasil Tampilan Web</div>
+              <iframe id="pg-iframe" class="pg-iframe" title="Hasil latihan bebas HTML" sandbox="allow-same-origin"></iframe>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Peta & Sertifikat -->
+        <section id="view-roadmap" class="view-section" aria-label="Progres dan sertifikat kelulusan">
+          <div class="roadmap-container">
+            <div class="roadmap-summary">
+              <div>
+                <h2>Ringkasan 30 Hari Belajar HTML</h2>
+                <p>Selesaikan seluruh materi dan penugasan harian untuk meraih sertifikat kelulusan.</p>
+              </div>
+              <div class="summary-numbers">
+                <div class="sum-box">
+                  <strong id="stat-completed">0/30</strong>
+                  <span>Hari Selesai</span>
+                </div>
+                <div class="sum-box">
+                  <strong id="stat-pct">0%</strong>
+                  <span>Ketuntasan</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="certificate-section">
+              <div class="certificate-controls">
+                <div>
+                  <h3>Sertifikat Kelulusan</h3>
+                  <p id="cert-unlock-note">Masukkan nama lengkap Anda untuk pratinjau atau cetak sertifikat.</p>
+                </div>
+                <div class="cert-input-group">
+                  <input type="text" id="student-name-input" placeholder="Ketik nama lengkap Anda..." aria-label="Nama penerima sertifikat">
+                  <button id="btn-print-cert" class="btn btn-primary">Cetak / Simpan PDF</button>
+                </div>
+              </div>
+
+              <div id="certificate-card" class="certificate-card">
+                <div class="cert-border">
+                  <div class="cert-top-badge">PROGRAM 30 HARI BELAJAR HTML</div>
+                  <h4 class="cert-heading">SERTIFIKAT PENYELESAIAN</h4>
+                  <p class="cert-sub">Diberikan kepada:</p>
+                  <div id="cert-student-name" class="cert-name">Peserta Program HTML</div>
+                  <p class="cert-desc">
+                    Telah mengikuti pembelajaran HTML terstruktur dari tingkat dasar hingga mahir melalui aplikasi <strong>30 Hari Belajar HTML</strong>.
+                  </p>
+                  <div class="cert-meta-row">
+                    <div>
+                      <div class="cert-meta-label">Progres Penyelesaian</div>
+                      <div id="cert-progress-text" class="cert-meta-val">0 dari 30 Hari</div>
+                    </div>
+                    <div>
+                      <div class="cert-meta-label">Tingkat</div>
+                      <div id="cert-grade-text" class="cert-meta-val">Pemula</div>
+                    </div>
+                  </div>
+                  <div class="cert-signature-row">
+                    <div class="cert-sig">
+                      <div class="sig-line">Arsa Winata</div>
+                      <div class="sig-name">Arsa Winata</div>
+                      <div class="sig-role">Pembuat Aplikasi • Guru SDN Pagon</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Identitas Pembuat Aplikasi -->
+  <div id="creator-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="creator-modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <button id="btn-close-modal" class="modal-close" aria-label="Tutup jendela">&times;</button>
+      <div class="modal-badge">Identitas Pembuat Aplikasi</div>
+      <div class="creator-profile">
+        <div class="creator-photo" aria-hidden="true">AW</div>
+        <div>
+          <h3 id="creator-modal-title">Arsa Winata</h3>
+          <p class="creator-role-highlight">Guru SDN Pagon</p>
+        </div>
+      </div>
+      <p class="modal-body-text">
+        Aplikasi <strong>30 Hari Belajar HTML</strong> dibuat oleh <strong>Arsa Winata (Guru SDN Pagon)</strong> sebagai panduan belajar HTML mandiri untuk masyarakat umum—mulai dari pengenalan tag dasar hingga penyusunan struktur web modern tingkat mahir.
+      </p>
+      <div class="modal-actions">
+        <button id="btn-reset-progress" class="btn btn-danger-outline">Reset Progres</button>
+        <button id="btn-modal-ok" class="btn btn-primary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
